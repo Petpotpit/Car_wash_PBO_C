@@ -31,6 +31,14 @@ public class LaporanService {
         }
         return hasil;
     }
+    
+    public List<KoreksiLoyalitas> koreksiPelanggan(String customerId) {
+        List<KoreksiLoyalitas> hasil = new ArrayList<>();
+        for (KoreksiLoyalitas k : loyalty.getLogKoreksi()) {
+            if (k.getCustomerId().equals(customerId)) hasil.add(k);
+        }
+        return hasil;
+    }
 
     /** kasirId null = semua kasir. awal/akhir null = tanpa batas. Rentang inklusif. */
     public List<Transaction> filterTransaksi(String kasirId, LocalDate awal, LocalDate akhir) {

@@ -1,0 +1,19 @@
+CAR WASH - STRUK
+-------------------------------------------------
+No. Transaksi : T0003
+Tanggal       : 2026-11-24
+Pelanggan     : ydt
+Kasir         : Budi Kasir
+-------------------------------------------------
+Cuci SUV x1                             Rp 80.000
+Semir Ban x1                            Rp 21.000
+Lap Microfiber x1                       Rp 12.000
+-------------------------------------------------
+Subtotal                               Rp 113.000
+Potongan                                     Rp 0
+TOTAL                                  Rp 113.000
+Uang diterima                          Rp 114.000
+Kembalian                                Rp 1.000
+-------------------------------------------------
+Cuci berbayar: 1/10
+Terima kasih

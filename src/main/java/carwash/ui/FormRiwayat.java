@@ -61,6 +61,19 @@ public class FormRiwayat extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         pnlKoreksi.setVisible(modeKasir);
         pnlFilter.setVisible(!modeKasir);
+        cmbKasir.setVisible(!modeKasir);
+        txtDari.setVisible(!modeKasir);
+        txtSampai.setVisible(!modeKasir);
+        btnFilter.setVisible(!modeKasir);
+        txtDari.setText("");
+        txtSampai.setText("");
+
+        lblHitunganSaatIni.setVisible(modeKasir);
+        txtHitunganBaru.setVisible(modeKasir);
+        txtAlasan.setVisible(modeKasir);
+        btnKoreksi.setVisible(modeKasir);
+        txtHitunganBaru.setText("");
+        txtAlasan.setText("");
 
         modelTx = buatModel("ID", "Tanggal", "Pelanggan", "Kasir", "Total", "Reward");
         tblTransaksi.setModel(modelTx);
@@ -109,7 +122,7 @@ public class FormRiwayat extends javax.swing.JFrame {
 
         if (modeKasir) {
             tx = ctx.getLaporan().riwayatPelanggan(customer.getId());
-            kor = ctx.getLaporan().filterKoreksi(null, null, null);
+            kor = ctx.getLaporan().koreksiPelanggan(customer.getId());
             lblHitunganSaatIni.setText("Hitungan saat ini: "
                     + ctx.getLoyalty().getHitungan(customer.getId()) + "/" + LoyaltyTracker.TARGET);
         } else {
@@ -182,7 +195,7 @@ public class FormRiwayat extends javax.swing.JFrame {
         tblKoreksi = new javax.swing.JTable();
         pnlKoreksi = new javax.swing.JPanel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         lblJudul.setText("jLabel1");
 
@@ -320,15 +333,19 @@ public class FormRiwayat extends javax.swing.JFrame {
                                 .addComponent(btnFilter)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnStruk)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cmbKasir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblHitunganSaatIni))
-                        .addGap(18, 18, 18)
-                        .addComponent(txtHitunganBaru, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtAlasan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(100, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
+                                .addComponent(lblHitunganSaatIni)
+                                .addGap(24, 24, 24)
+                                .addComponent(txtHitunganBaru, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtAlasan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(100, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(48, 48, 48)
+                                .addComponent(cmbKasir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(33, 33, 33)

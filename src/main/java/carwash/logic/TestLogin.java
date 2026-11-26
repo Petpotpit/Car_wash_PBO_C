@@ -1,4 +1,4 @@
-package carwash;
+package carwash.logic;
 
 import carwash.data.CsvRepository;
 import carwash.exception.InputTidakValidException;
