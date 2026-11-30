@@ -45,7 +45,7 @@ public FormPendaftaran() {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        txtNama = new javax.swing.JTextField();
+        txtPlatNomor = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         txtTelepon = new javax.swing.JTextField();
         btnDaftar = new javax.swing.JButton();
@@ -91,7 +91,7 @@ public FormPendaftaran() {
                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 353, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtPlatNomor, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtTelepon, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -114,7 +114,7 @@ public FormPendaftaran() {
                 .addGap(8, 8, 8)
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtPlatNomor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnTutup)
@@ -132,13 +132,17 @@ public FormPendaftaran() {
     private void btnDaftarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDaftarActionPerformed
                try {
             Customer c = customerService.daftar(
-                    txtNama.getText(), txtTelepon.getText(), Session.getUser());
+                    txtNama1.getText(),
+                    txtTelepon.getText(),
+                    txtPlatNomor.getText(),
+                    Session.getUser());
             JOptionPane.showMessageDialog(this,
-                    "Pelanggan terdaftar:\n" + c.getId() + " - " + c.getNama(),
+                    "Pelanggan terdaftar:\n" + c.getId() + " - " + c.getNama() + " (" + c.getPlatNomor() + ")",
                     "Berhasil", JOptionPane.INFORMATION_MESSAGE);
-            txtNama.setText("");
+            txtNama1.setText("");
             txtTelepon.setText("");
-            txtNama.requestFocus();
+            txtPlatNomor.setText("");
+            txtNama1.requestFocus();
             
         } catch (InputTidakValidException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(),
@@ -190,8 +194,8 @@ public FormPendaftaran() {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JTextField txtNama;
     private javax.swing.JTextField txtNama1;
+    private javax.swing.JTextField txtPlatNomor;
     private javax.swing.JTextField txtTelepon;
     // End of variables declaration//GEN-END:variables
 }
