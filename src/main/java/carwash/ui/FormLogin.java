@@ -1,5 +1,12 @@
 package carwash.ui;
 
+import carwash.exception.InputTidakValidException;
+import carwash.exception.LoginGagalException;
+import carwash.logic.AppContext;
+import carwash.logic.AuthService;
+import carwash.logic.Session;
+import carwash.model.Role;
+import carwash.model.User;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.*;
@@ -10,6 +17,8 @@ public class FormLogin extends JFrame {
     private static final Color PRIMARY_DARK = new Color(0x0D47A1);
     private static final Color TEXT_DARK = new Color(0x263238);
     private static final Color TEXT_GRAY = new Color(0x78909C);
+
+    private final AuthService authService = AppContext.get().getAuth();
 
     private final JTextField txtUsername = new JTextField();
     private final JPasswordField txtPassword = new JPasswordField();
@@ -94,7 +103,7 @@ public class FormLogin extends JFrame {
         chkLihat.setForeground(TEXT_GRAY);
         chkLihat.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         chkLihat.setFocusPainted(false);
-        char echoDefault = txtPassword.getEchoChar();
+        final char echoDefault = txtPassword.getEchoChar();
         chkLihat.addActionListener(e ->
             txtPassword.setEchoChar(chkLihat.isSelected() ? (char) 0 : echoDefault));
 
@@ -104,6 +113,8 @@ public class FormLogin extends JFrame {
         btnMasuk.setFont(new Font("Segoe UI", Font.BOLD, 15));
         btnMasuk.setBackground(PRIMARY);
         btnMasuk.setForeground(Color.WHITE);
+        btnMasuk.setOpaque(true);
+        btnMasuk.setBorderPainted(false);
         btnMasuk.setFocusPainted(false);
         btnMasuk.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnMasuk.putClientProperty("JButton.buttonType", "roundRect");
@@ -150,17 +161,28 @@ public class FormLogin extends JFrame {
     }
 
     private void prosesLogin() {
-        String username = txtUsername.getText().trim();
-        String password = new String(txtPassword.getPassword());
+        try {
+            String u = txtUsername.getText().trim();
+            String p = new String(txtPassword.getPassword());
 
-        if (username.isEmpty() || password.isEmpty()) {
-            lblError.setText("Username dan password wajib diisi.");
-            return;
+            User user = authService.login(u, p);
+            Session.setUser(user);
+            lblError.setText(" ");
+
+            if (user.getRole() == Role.MANAGER) {
+                new FormMenuManager().setVisible(true);
+            } else {
+                new FormMenuKasir().setVisible(true);
+            }
+            dispose();
+        } catch (InputTidakValidException | LoginGagalException e) {
+            lblError.setText(e.getMessage());
+            txtPassword.setText("");
+            txtPassword.requestFocus();
         }
-        lblError.setText(" ");
+    }
 
-        // TODO: tempel logika login lama di sini
-        // (panggil AuthService, simpan Session, buka FormUtama, dst.)
-        // Kalau login gagal: lblError.setText("Username atau password salah.");
+    public static void main(String[] args) {
+        EventQueue.invokeLater(() -> new FormLogin().setVisible(true));
     }
 }

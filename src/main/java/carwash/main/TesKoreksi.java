@@ -1,4 +1,4 @@
-package carwash;
+package carwash.main;
 
 import carwash.data.CsvRepository;
 import carwash.exception.*;

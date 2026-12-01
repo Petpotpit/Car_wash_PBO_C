@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package carwash.logic;
 
 import carwash.data.CsvRepository;
 import carwash.exception.AksesDitolakException;
+import carwash.exception.CustomerNotFoundException;
 import carwash.exception.InputTidakValidException;
 import carwash.exception.PenyimpananGagalException;
-import carwash.exception.CustomerNotFoundException;
 import carwash.model.Customer;
 import carwash.model.Role;
+import carwash.model.Transaction;
 import carwash.model.User;
 
 import java.io.IOException;
@@ -20,13 +17,9 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
-/**
- *
- * @author argor
- */
 public class CustomerService {
     private final CsvRepository repo;
-    private final HashMap<String, Customer> customers = new HashMap<>(); // key = id
+    private final HashMap<String, Customer> customers = new HashMap<>();
 
     public CustomerService(CsvRepository repo, List<Customer> awal) {
         this.repo = repo;
@@ -37,6 +30,11 @@ public class CustomerService {
 
     public Customer daftar(String nama, String telepon, User kasir)
             throws AksesDitolakException, InputTidakValidException, PenyimpananGagalException {
+        return daftar(nama, telepon, "-", kasir);
+    }
+
+    public Customer daftar(String nama, String telepon, String platNomor, User kasir)
+            throws AksesDitolakException, InputTidakValidException, PenyimpananGagalException {
 
         if (kasir == null || kasir.getRole() != Role.KASIR) {
             throw new AksesDitolakException("Hanya Kasir yang boleh mendaftarkan pelanggan");
@@ -44,23 +42,53 @@ public class CustomerService {
 
         String n = Validator.validasiNama(nama);
         String t = Validator.validasiTelepon(telepon);
+        String plat = (platNomor == null || platNomor.trim().isEmpty()) ? "-" : platNomor.trim().toUpperCase();
+        if (plat.contains(",")) {
+            throw new InputTidakValidException("Plat nomor tidak boleh mengandung koma");
+        }
 
-        Customer ada = cariByTelepon(t);          // telepon harus unik (loop biasa)
+        Customer ada = cariByTelepon(t);
         if (ada != null) {
             throw new InputTidakValidException(
                     "Nomor sudah terdaftar atas nama " + ada.getNama());
         }
 
-        Customer baru = new Customer(buatIdBaru(), n, t);
-        customers.put(baru.getId(), baru);        // ubah di memori
+        Customer baru = new Customer(buatIdBaru(), n, t, plat);
+        customers.put(baru.getId(), baru);
         try {
-            repo.simpanCustomers(daftarUrut());   // tulis file
+            repo.simpanCustomers(daftarUrut());
         } catch (IOException e) {
-            customers.remove(baru.getId());       // rollback
+            customers.remove(baru.getId());
             throw new PenyimpananGagalException(
                     "Gagal menyimpan pelanggan, pendaftaran dibatalkan", e);
         }
         return baru;
+    }
+
+    public void hapus(String customerId, List<Transaction> riwayatTransaksi, User kasir)
+            throws AksesDitolakException, InputTidakValidException, PenyimpananGagalException {
+
+        if (kasir == null || kasir.getRole() != Role.KASIR) {
+            throw new AksesDitolakException("Hanya Kasir yang boleh menghapus pelanggan");
+        }
+        Customer target = customers.get(customerId);
+        if (target == null) {
+            throw new InputTidakValidException("Pelanggan tidak ditemukan");
+        }
+        for (Transaction tx : riwayatTransaksi) {
+            if (tx.getCustomerId().equals(customerId)) {
+                throw new InputTidakValidException(
+                        "Pelanggan tidak bisa dihapus karena sudah memiliki riwayat transaksi");
+            }
+        }
+
+        customers.remove(customerId);
+        try {
+            repo.simpanCustomers(daftarUrut());
+        } catch (IOException e) {
+            customers.put(target.getId(), target);
+            throw new PenyimpananGagalException("Gagal menyimpan perubahan data pelanggan", e);
+        }
     }
 
     public Customer cariById(String id) {
@@ -74,7 +102,6 @@ public class CustomerService {
         return null;
     }
 
-    /** Cari lewat ID, telepon, atau sebagian nama (tanpa peduli huruf besar/kecil). */
     public List<Customer> cari(String kata) {
         String k = (kata == null) ? "" : kata.trim().toLowerCase();
         List<Customer> hasil = new ArrayList<>();
@@ -82,7 +109,8 @@ public class CustomerService {
         for (Customer c : customers.values()) {
             if (c.getId().toLowerCase().equals(k)
                     || c.getTelepon().contains(k)
-                    || c.getNama().toLowerCase().contains(k)) {
+                    || c.getNama().toLowerCase().contains(k)
+                    || c.getPlatNomor().toLowerCase().contains(k)) {
                 hasil.add(c);
             }
         }
@@ -96,29 +124,27 @@ public class CustomerService {
         return Collections.unmodifiableList(daftar);
     }
 
-    /** C001, C002, ... berdasarkan nomor terbesar yang ada, jadi tidak bentrok. */
     private String buatIdBaru() {
         int max = 0;
         for (String id : customers.keySet()) {
             try {
                 max = Math.max(max, Integer.parseInt(id.substring(1)));
             } catch (NumberFormatException | StringIndexOutOfBoundsException e) {
-                // id tidak standar, abaikan
+                // abaikan id non-standar
             }
         }
         return String.format("C%03d", max + 1);
     }
-    
-    /** Cari lewat ID, telepon, atau nama. Pesan error langsung siap ditampilkan. */
-public List<Customer> cariWajib(String kata)
-        throws InputTidakValidException, CustomerNotFoundException {
-    if (kata == null || kata.trim().isEmpty()) {
-        throw new InputTidakValidException("Isi ID, telepon, atau nama pelanggan");
+
+    public List<Customer> cariWajib(String kata)
+            throws InputTidakValidException, CustomerNotFoundException {
+        if (kata == null || kata.trim().isEmpty()) {
+            throw new InputTidakValidException("Isi ID, telepon, nama, atau plat pelanggan");
+        }
+        List<Customer> hasil = cari(kata);
+        if (hasil.isEmpty()) {
+            throw new CustomerNotFoundException("Pelanggan tidak ditemukan");
+        }
+        return hasil;
     }
-    List<Customer> hasil = cari(kata);
-    if (hasil.isEmpty()) {
-        throw new CustomerNotFoundException("Pelanggan tidak ditemukan");
-    }
-    return hasil;
-}
 }

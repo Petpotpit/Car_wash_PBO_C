@@ -24,7 +24,7 @@ public class AppContext {
         catalog = new CatalogService(repo, repo.muatKatalog());
         loyalty = new LoyaltyTracker(repo, kalender, repo.muatLoyalty(), repo.muatKoreksi());
         checkout = new CheckoutService(catalog, loyalty, repo, repo.muatTransaksi());
-        laporan = new LaporanService(checkout, loyalty);
+        laporan = new LaporanService(checkout, loyalty, auth);
     }
 
     /** Dipanggil sekali di Main, sebelum form apa pun dibuka. */
