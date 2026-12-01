@@ -18,9 +18,14 @@ import carwash.logic.Session;
 import carwash.model.Role;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
+import java.text.ParseException;
+import java.time.ZoneId;
+import java.util.Calendar;
+import java.util.Date;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerDateModel;
 import java.util.Set;
-import javax.swing.DefaultListModel;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
 
 
@@ -38,15 +43,29 @@ public FormTanggalMerah() {
     }
 
     setLocationRelativeTo(null);
+    spnTanggal.setModel(new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH));
+    spnTanggal.setEditor(new JSpinner.DateEditor(spnTanggal, "yyyy-MM-dd"));
+        Navigasi.tambahTombolMenuAwal(this);
     refreshList();
 }
 
     private void refreshList() {
-        DefaultListModel<String> model = new DefaultListModel<>();
-        for (LocalDate t : kalender.getDaftarUrut()) {
-            model.addElement(t.toString());
+DefaultTableModel model = new DefaultTableModel(
+            new Object[]{"No", "Tanggal", "Hari"}, 0) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;   // tabel hanya untuk tampilan
         }
-        lstTanggal.setModel(model);
+    };
+
+    int no = 1;
+    for (LocalDate t : kalender.getDaftarUrut()) {
+        String hari = t.getDayOfWeek().getDisplayName(
+                java.time.format.TextStyle.FULL, new java.util.Locale("id", "ID"));
+        model.addRow(new Object[]{no++, t.toString(), hari});
+    }
+    tblTanggal.setModel(model);
+    tblTanggal.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
     }
 
     /** Tulis ke file. Jika gagal, kembalikan nilai lama (rollback). */
@@ -73,15 +92,15 @@ public FormTanggalMerah() {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        txtTanggal = new javax.swing.JTextField();
         btnTambah = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        lstTanggal = new javax.swing.JList<>();
+        tblTanggal = new javax.swing.JTable();
         btnHapus = new javax.swing.JButton();
+        spnTanggal = new javax.swing.JSpinner();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("YYYY-MM-DD");
+        jLabel1.setText("Tanggal");
         jLabel1.setToolTipText("");
 
         btnTambah.setText("Tambah");
@@ -91,12 +110,18 @@ public FormTanggalMerah() {
             }
         });
 
-        lstTanggal.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        jScrollPane1.setViewportView(lstTanggal);
+        tblTanggal.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tblTanggal);
 
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(new java.awt.event.ActionListener() {
@@ -110,37 +135,37 @@ public FormTanggalMerah() {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(53, 53, 53)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(45, Short.MAX_VALUE))
+                        .addComponent(spnTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(49, 49, 49))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(44, 44, 44)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnTambah)
-                            .addComponent(btnHapus))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 166, Short.MAX_VALUE))
-                .addGap(115, 115, 115))
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(spnTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(85, 85, 85)
+                .addComponent(btnTambah)
+                .addGap(18, 18, 18)
+                .addComponent(btnHapus)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 288, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -148,44 +173,45 @@ public FormTanggalMerah() {
 
     private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
         LocalDate t;
-        try {
-            t = LocalDate.parse(txtTanggal.getText().trim());
-        } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(this, "Format tanggal harus yyyy-MM-dd, contoh 2026-12-25",
-                    "Input tidak valid", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+    try {
+        spnTanggal.commitEdit();   // terima tanggal yang diketik manual
+        Date d = (Date) spnTanggal.getValue();
+        t = d.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    } catch (ParseException e) {
+        JOptionPane.showMessageDialog(this, "Tanggal tidak valid, contoh 2026-12-25",
+                "Input tidak valid", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
 
-        Set<LocalDate> lama = kalender.salinan();          // 1. simpan nilai lama
-        try {
-            kalender.tambahTanggal(t, Session.getUser());  // 2. ubah di memori
-            if (simpanAtauRollback(lama)) {                // 3. tulis file, 4. rollback jika gagal
-                txtTanggal.setText("");
-            }
-        } catch (InputTidakValidException | AksesDitolakException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),
-                    "Tidak dapat menambah", JOptionPane.WARNING_MESSAGE);
-        }
-        refreshList();
+    Set<LocalDate> lama = kalender.salinan();          // 1. simpan nilai lama
+    try {
+        kalender.tambahTanggal(t, Session.getUser());  // 2. ubah di memori
+        simpanAtauRollback(lama);                      // 3-4. tulis file / rollback
+    } catch (InputTidakValidException | AksesDitolakException e) {
+        JOptionPane.showMessageDialog(this, e.getMessage(),
+                "Tidak dapat menambah", JOptionPane.WARNING_MESSAGE);
+    }
+    refreshList();
     }//GEN-LAST:event_btnTambahActionPerformed
 
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
-        String dipilih = lstTanggal.getSelectedValue();
-        if (dipilih == null) {
-            JOptionPane.showMessageDialog(this, "Pilih tanggal di daftar terlebih dahulu",
-                    "Belum memilih", JOptionPane.INFORMATION_MESSAGE);
-            return;
-        }
+int baris = tblTanggal.getSelectedRow();
+    if (baris < 0) {
+        JOptionPane.showMessageDialog(this, "Pilih tanggal di tabel terlebih dahulu",
+                "Belum memilih", JOptionPane.INFORMATION_MESSAGE);
+        return;
+    }
+    String dipilih = (String) tblTanggal.getValueAt(baris, 1);   // kolom 1 = Tanggal
 
-        Set<LocalDate> lama = kalender.salinan();
-        try {
-            kalender.hapusTanggal(LocalDate.parse(dipilih), Session.getUser());
-            simpanAtauRollback(lama);
-        } catch (InputTidakValidException | AksesDitolakException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),
-                    "Tidak dapat menghapus", JOptionPane.WARNING_MESSAGE);
-        }
-        refreshList();
+    Set<LocalDate> lama = kalender.salinan();
+    try {
+        kalender.hapusTanggal(LocalDate.parse(dipilih), Session.getUser());
+        simpanAtauRollback(lama);
+    } catch (InputTidakValidException | AksesDitolakException e) {
+        JOptionPane.showMessageDialog(this, e.getMessage(),
+                "Tidak dapat menghapus", JOptionPane.WARNING_MESSAGE);
+    }
+    refreshList();
     }//GEN-LAST:event_btnHapusActionPerformed
 
     /**
@@ -228,7 +254,7 @@ public FormTanggalMerah() {
     private javax.swing.JButton btnTambah;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JList<String> lstTanggal;
-    private javax.swing.JTextField txtTanggal;
+    private javax.swing.JSpinner spnTanggal;
+    private javax.swing.JTable tblTanggal;
     // End of variables declaration//GEN-END:variables
 }

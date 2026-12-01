@@ -146,19 +146,23 @@ public class FormMenuManager extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLogoutActionPerformed
 
     private void btnKelolaTanggalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKelolaTanggalActionPerformed
-        new FormTanggalMerah().setVisible(true);   // menu tidak ditutup
+        new FormTanggalMerah().setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnKelolaTanggalActionPerformed
 
     private void btnKatalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKatalogActionPerformed
 new FormKatalog().setVisible(true);
+dispose();
     }//GEN-LAST:event_btnKatalogActionPerformed
 
     private void btnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatActionPerformed
         new FormRiwayat(null).setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnRiwayatActionPerformed
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
         new FormDashboardManager().setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnDashboardActionPerformed
 
     /**

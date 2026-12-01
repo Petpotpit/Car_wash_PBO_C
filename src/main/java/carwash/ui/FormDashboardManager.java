@@ -39,6 +39,7 @@ public class FormDashboardManager extends javax.swing.JFrame {
         }
 
         setLocationRelativeTo(null);
+        Navigasi.tambahTombolMenuAwal(this);
         getRootPane().setDefaultButton(btnTampilkan);
         lblPeringatan.setForeground(Color.RED);
 

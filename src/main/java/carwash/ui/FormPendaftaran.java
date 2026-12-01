@@ -31,6 +31,7 @@ public FormPendaftaran() {
     }
 
     setLocationRelativeTo(null);
+        Navigasi.tambahTombolMenuAwal(this);
     getRootPane().setDefaultButton(btnDaftar);
 }
     

@@ -136,14 +136,17 @@ private boolean aksesDiizinkan;
 
     private void btnDaftarPelangganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDaftarPelangganActionPerformed
          new FormPendaftaran().setVisible(true);
+         dispose();
     }//GEN-LAST:event_btnDaftarPelangganActionPerformed
 
     private void btnKatalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKatalogActionPerformed
 new FormKatalog().setVisible(true);
+dispose();
     }//GEN-LAST:event_btnKatalogActionPerformed
 
     private void btnPelangganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPelangganActionPerformed
         new FormUtama().setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnPelangganActionPerformed
 
     /**

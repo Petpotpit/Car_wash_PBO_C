@@ -46,6 +46,7 @@ public class FormUtama extends javax.swing.JFrame {
         }
 
         setLocationRelativeTo(null);
+        Navigasi.tambahTombolMenuAwal(this);
 //        getRootPane().setDefaultButton(txtCari);
 
         lblInfoKalender.setForeground(Color.RED);
@@ -281,6 +282,7 @@ public class FormUtama extends javax.swing.JFrame {
 
     private void btnDaftarBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDaftarBaruActionPerformed
         new FormPendaftaran().setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnDaftarBaruActionPerformed
 
     private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
@@ -310,6 +312,7 @@ public class FormUtama extends javax.swing.JFrame {
         return;
     }
     new FormTransaksi(terpilih).setVisible(true);
+    dispose();
     }//GEN-LAST:event_btnTransaksiActionPerformed
 
     private void btnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatActionPerformed
@@ -319,6 +322,7 @@ public class FormUtama extends javax.swing.JFrame {
         return;
     }
     new FormRiwayat(terpilih).setVisible(true);
+    dispose();
     }//GEN-LAST:event_btnRiwayatActionPerformed
 
     /**

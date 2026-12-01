@@ -59,6 +59,7 @@ public class FormRiwayat extends javax.swing.JFrame {
         modeKasir = (role == Role.KASIR);
 
         setLocationRelativeTo(null);
+        Navigasi.tambahTombolMenuAwal(this);
         pnlKoreksi.setVisible(modeKasir);
         pnlFilter.setVisible(!modeKasir);
         cmbKasir.setVisible(!modeKasir);

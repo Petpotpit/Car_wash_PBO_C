@@ -64,6 +64,7 @@ public class FormTransaksi extends javax.swing.JFrame {
         }
 
         setLocationRelativeTo(null);
+        Navigasi.tambahTombolMenuAwal(this);
         lblPelanggan.setText("Pelanggan: " + customer.getNama() + " (" + customer.getId() + ")");
         txtQty.setText("1");
         txtPreview.setEditable(false);

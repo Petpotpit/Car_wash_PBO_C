@@ -41,6 +41,7 @@ public FormKatalog() {
     }
 
     setLocationRelativeTo(null);
+        Navigasi.tambahTombolMenuAwal(this);
 
     model = new DefaultTableModel(new Object[]{"ID", "Nama", "Kategori", "Harga", "Stok"}, 0) {
         @Override public boolean isCellEditable(int r, int c) { return false; }
